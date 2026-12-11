@@ -1,6 +1,7 @@
 package com.freshmart.model;
 
 import java.math.BigDecimal;
+import java.util.Locale;
 import java.util.Objects;
 
 // product record
@@ -12,9 +13,9 @@ public class Product {
     private BigDecimal unitPrice;
     private int quantity;
 
-    // create product
+    // create product, ID stored in upper case
     public Product(String id, String name, Category category, BigDecimal unitPrice, int quantity) {
-        this.id = Objects.requireNonNull(id, "id");
+        this.id = Objects.requireNonNull(id, "id").trim().toUpperCase(Locale.ROOT);
         setName(name);
         setCategory(category);
         setUnitPrice(unitPrice);
