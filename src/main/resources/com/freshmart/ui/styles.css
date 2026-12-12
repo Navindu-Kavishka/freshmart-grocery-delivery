@@ -5,7 +5,6 @@
     -fm-green-light: #e8f5e9;
     -fm-text: #263238;
     -fm-muted: #607d8b;
-    -fx-font-family: "Segoe UI", "Noto Sans", sans-serif;
     -fx-font-size: 13px;
     -fx-background-color: #f5f7f6;
 }
@@ -171,6 +170,6 @@
 
 /* invoice text */
 .invoice {
-    -fx-font-family: "Consolas", "DejaVu Sans Mono", monospace;
+    -fx-font-family: "Monospaced";
     -fx-font-size: 12px;
 }
