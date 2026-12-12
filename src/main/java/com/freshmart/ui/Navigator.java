@@ -38,6 +38,8 @@ public class Navigator {
         ShellView shell = new ShellView(user.getFullName(), role, this::logout);
         if (user instanceof Customer customer) {
             addCustomerPages(shell, customer);
+        } else {
+            addAdminPages(shell);
         }
         shell.open(0);
         show(shell.root());
@@ -51,6 +53,14 @@ public class Navigator {
                 context.calculator(), context.orders(), customer, context.clock()).root());
         shell.addPage("My Orders", () -> new OrdersView(context.orders(), customer).root());
         shell.addPage("My Profile", () -> new ProfileView(context.accounts(), customer).root());
+    }
+
+    // products, inventory, orders and admin account pages
+    private void addAdminPages(ShellView shell) {
+        shell.addPage("Products", () -> new ProductsView(context.admin()).root());
+        shell.addPage("Inventory & Stock", () -> new InventoryView(context.admin()).root());
+        shell.addPage("Customer Orders", () -> new AdminOrdersView(context.orders(), context.accounts()).root());
+        shell.addPage("Admin Accounts", () -> new AdminsView(context.admin(), context.accounts()).root());
     }
 
     // log out and go back to login
