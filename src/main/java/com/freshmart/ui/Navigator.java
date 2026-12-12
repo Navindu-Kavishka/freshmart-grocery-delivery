@@ -26,6 +26,11 @@ public class Navigator {
         show(new LoginView(context.accounts(), this).root());
     }
 
+    // customer registration screen
+    public void showRegister() {
+        show(new RegisterView(context.accounts(), this).root());
+    }
+
     // home screen for the logged-in user
     public void showHome(User user) {
         String role = user.getRole() == Role.ADMIN ? "Admin" : "Customer";
