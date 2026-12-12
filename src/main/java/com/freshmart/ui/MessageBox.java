@@ -1,6 +1,7 @@
 package com.freshmart.ui;
 
 import javafx.scene.control.Label;
+import javafx.scene.layout.Region;
 
 import java.util.List;
 
@@ -11,6 +12,7 @@ public class MessageBox extends Label {
     public MessageBox() {
         setWrapText(true);
         setMaxWidth(Double.MAX_VALUE);
+        setMinHeight(Region.USE_PREF_SIZE);
         clear();
     }
 

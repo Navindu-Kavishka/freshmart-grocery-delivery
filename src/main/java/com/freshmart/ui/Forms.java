@@ -28,6 +28,7 @@ public final class Forms {
     public static Label subtitle(String text) {
         Label label = styled(new Label(text), "subtitle");
         label.setWrapText(true);
+        label.setMinHeight(Region.USE_PREF_SIZE);
         return label;
     }
 
@@ -35,6 +36,7 @@ public final class Forms {
     public static Label hint(String text) {
         Label label = styled(new Label(text), "hint");
         label.setWrapText(true);
+        label.setMinHeight(Region.USE_PREF_SIZE);
         return label;
     }
 
