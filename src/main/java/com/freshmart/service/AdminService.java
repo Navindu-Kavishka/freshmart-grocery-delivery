@@ -98,10 +98,10 @@ public class AdminService {
             errors.add("Select a category");
         }
         if (price == null || price.signum() <= 0) {
-            errors.add("Unit price must be greater than 0");
+            errors.add("Enter a unit price greater than 0");
         }
         if (quantity < 0) {
-            errors.add("Quantity cannot be negative");
+            errors.add("Enter a quantity of 0 or more");
         }
         return errors;
     }

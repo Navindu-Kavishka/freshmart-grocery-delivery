@@ -1,5 +1,6 @@
 package com.freshmart.service;
 
+import com.freshmart.model.Admin;
 import com.freshmart.model.Customer;
 import com.freshmart.model.User;
 import com.freshmart.persistence.Repository;
@@ -11,6 +12,7 @@ import com.freshmart.validation.ValidationResult;
 import com.freshmart.validation.Validator;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -25,6 +27,7 @@ public class AccountService {
     private final Repository<User, String> users;
     private final Map<String, User> byEmail = new HashMap<>();
     private final Set<String> nics = new HashSet<>();
+    private final Map<String, Customer> customersById = new HashMap<>();
     private User currentUser;
 
     // load users into email and NIC indexes
@@ -114,6 +117,23 @@ public class AccountService {
         return byEmail.containsKey(normalise(email));
     }
 
+    // find customer by ID
+    public Optional<Customer> customerById(String id) {
+        return Optional.ofNullable(customersById.get(id));
+    }
+
+    // all admin accounts by name
+    public List<Admin> admins() {
+        List<Admin> admins = new ArrayList<>();
+        for (User user : byEmail.values()) {
+            if (user instanceof Admin admin) {
+                admins.add(admin);
+            }
+        }
+        admins.sort(Comparator.comparing(Admin::getFullName, String.CASE_INSENSITIVE_ORDER));
+        return admins;
+    }
+
     // run one validator and collect its error
     private <T> void check(List<String> errors, Validator<T> validator, T value) {
         ValidationResult result = validator.validate(value);
@@ -137,6 +157,7 @@ public class AccountService {
         byEmail.put(normalise(user.getEmail()), user);
         if (user instanceof Customer customer) {
             nics.add(customer.getNic().trim().toUpperCase(Locale.ROOT));
+            customersById.put(customer.getId(), customer);
         }
     }
 
