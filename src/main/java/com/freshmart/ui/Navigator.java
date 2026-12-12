@@ -1,6 +1,7 @@
 package com.freshmart.ui;
 
 import com.freshmart.AppContext;
+import com.freshmart.model.Customer;
 import com.freshmart.model.Role;
 import com.freshmart.model.User;
 import javafx.scene.Parent;
@@ -35,7 +36,21 @@ public class Navigator {
     public void showHome(User user) {
         String role = user.getRole() == Role.ADMIN ? "Admin" : "Customer";
         ShellView shell = new ShellView(user.getFullName(), role, this::logout);
+        if (user instanceof Customer customer) {
+            addCustomerPages(shell, customer);
+        }
+        shell.open(0);
         show(shell.root());
+    }
+
+    // shop, checkout, orders and profile pages
+    private void addCustomerPages(ShellView shell, Customer customer) {
+        ShoppingCart cart = new ShoppingCart();
+        shell.addPage("Shop", () -> new ShopView(context.catalog(), cart).root());
+        shell.addPage("Cart & Checkout", () -> new CheckoutView(context.catalog(), cart,
+                context.calculator(), context.orders(), customer, context.clock()).root());
+        shell.addPage("My Orders", () -> new OrdersView(context.orders(), customer).root());
+        shell.addPage("My Profile", () -> new ProfileView(context.accounts(), customer).root());
     }
 
     // log out and go back to login
