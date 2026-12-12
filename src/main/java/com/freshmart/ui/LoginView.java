@@ -8,6 +8,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
@@ -37,8 +38,12 @@ public class LoginView {
         login.setDefaultButton(true);
         login.setMaxWidth(Double.MAX_VALUE);
 
+        HBox register = new HBox(4, Forms.hint("New to FreshMart?"),
+                Forms.link("Create an account", event -> navigator.showRegister()));
+        register.setAlignment(Pos.CENTER);
+
         VBox card = Forms.card(420, Forms.title("Welcome to FreshMart"),
-                Forms.subtitle("Log in to order fresh groceries for delivery."), message, grid, login);
+                Forms.subtitle("Log in to order fresh groceries for delivery."), message, grid, login, register);
         StackPane page = new StackPane(card);
         StackPane.setAlignment(card, Pos.CENTER);
         return page;

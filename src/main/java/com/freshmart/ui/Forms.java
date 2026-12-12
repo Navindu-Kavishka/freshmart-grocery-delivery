@@ -33,7 +33,9 @@ public final class Forms {
 
     // small help text under a field
     public static Label hint(String text) {
-        return styled(new Label(text), "hint");
+        Label label = styled(new Label(text), "hint");
+        label.setWrapText(true);
+        return label;
     }
 
     // green main action button
