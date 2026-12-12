@@ -10,7 +10,6 @@ import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
-import javafx.scene.control.ListCell;
 import javafx.scene.control.Spinner;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -139,14 +138,5 @@ public class ShopView {
     // cart item count label
     private void updateCartSummary() {
         cartSummary.setText("Cart: " + cart.itemCount() + " item(s)");
-    }
-
-    // category list cell showing "All categories" for null
-    private static class CategoryCell extends ListCell<Category> {
-        @Override
-        protected void updateItem(Category item, boolean empty) {
-            super.updateItem(item, empty);
-            setText(empty ? null : item == null ? "All categories" : item.toString());
-        }
     }
 }
