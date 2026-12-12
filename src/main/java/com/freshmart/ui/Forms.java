@@ -10,6 +10,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 
 // small builders for consistent forms
@@ -86,7 +87,7 @@ public final class Forms {
     // white card container
     public static VBox card(double width, Node... children) {
         VBox card = styled(new VBox(14, children), "card");
-        card.setMaxWidth(width);
+        card.setMaxSize(width, Region.USE_PREF_SIZE);
         card.setPadding(new Insets(28));
         return card;
     }
