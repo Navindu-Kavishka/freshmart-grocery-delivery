@@ -1,0 +1,175 @@
+/* base colours and font */
+.root {
+    -fm-green: #2e7d32;
+    -fm-green-dark: #1b5e20;
+    -fm-green-light: #e8f5e9;
+    -fm-text: #263238;
+    -fm-muted: #607d8b;
+    -fx-font-size: 13px;
+    -fx-background-color: #f5f7f6;
+}
+
+/* page titles and labels */
+.title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fm-text;
+}
+
+.subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: -fm-muted;
+}
+
+.field-label {
+    -fx-font-weight: bold;
+    -fx-text-fill: -fm-text;
+}
+
+.hint {
+    -fx-font-size: 11px;
+    -fx-text-fill: -fm-muted;
+}
+
+/* white card panels */
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #dfe5e2;
+    -fx-border-radius: 8;
+    -fx-padding: 24;
+}
+
+/* buttons */
+.button {
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-padding: 7 16;
+}
+
+.button.primary {
+    -fx-background-color: -fm-green;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.button.primary:hover {
+    -fx-background-color: -fm-green-dark;
+}
+
+.button.danger {
+    -fx-background-color: #c62828;
+    -fx-text-fill: white;
+}
+
+.button.link {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fm-green;
+    -fx-underline: true;
+    -fx-padding: 2 4;
+}
+
+/* error and success messages */
+.error-box {
+    -fx-background-color: #ffebee;
+    -fx-border-color: #ef9a9a;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 8 12;
+    -fx-text-fill: #b71c1c;
+}
+
+.success-box {
+    -fx-background-color: -fm-green-light;
+    -fx-border-color: #a5d6a7;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 8 12;
+    -fx-text-fill: -fm-green-dark;
+}
+
+/* top bar */
+.top-bar {
+    -fx-background-color: -fm-green;
+    -fx-padding: 12 20;
+}
+
+.top-bar .label {
+    -fx-text-fill: white;
+}
+
+.brand {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+/* side menu */
+.side-menu {
+    -fx-background-color: white;
+    -fx-border-color: transparent #dfe5e2 transparent transparent;
+    -fx-padding: 16 8;
+    -fx-spacing: 4;
+    -fx-pref-width: 200;
+}
+
+.menu-item {
+    -fx-background-color: transparent;
+    -fx-alignment: center-left;
+    -fx-pref-width: 184;
+    -fx-text-fill: -fm-text;
+}
+
+.menu-item:hover {
+    -fx-background-color: -fm-green-light;
+}
+
+.menu-item.selected {
+    -fx-background-color: -fm-green;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* page content */
+.content {
+    -fx-padding: 20;
+    -fx-spacing: 14;
+}
+
+/* stock and order status badges */
+.badge {
+    -fx-background-radius: 10;
+    -fx-padding: 2 10;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.badge-in-stock {
+    -fx-background-color: #c8e6c9;
+    -fx-text-fill: #1b5e20;
+}
+
+.badge-low-stock {
+    -fx-background-color: #fff3cd;
+    -fx-text-fill: #8a6d00;
+}
+
+.badge-out-of-stock {
+    -fx-background-color: #ffcdd2;
+    -fx-text-fill: #b71c1c;
+}
+
+/* tables */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #dfe5e2;
+}
+
+.table-view .column-header {
+    -fx-font-weight: bold;
+}
+
+/* invoice text */
+.invoice {
+    -fx-font-family: "Monospaced";
+    -fx-font-size: 12px;
+}
